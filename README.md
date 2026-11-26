@@ -74,3 +74,9 @@ The form posts to FormSubmit using the same address as its `action`:
 ## Contact
 
 raiyanmahmud484@gmail.com
+
+## Live GitHub statistics on Vercel
+
+The portfolio's live GitHub dashboard uses the Vercel serverless function at `/api/github-stats`. GitHub Pages serves only static files, so this endpoint requires deployment on Vercel. In Vercel Project Settings → Environment Variables, add `GITHUB_TOKEN` with a read-only fine-grained personal access token that can read public repositories, then redeploy. Do not put the token in client-side code or commit it to this repository.
+
+For local development, install dependencies and run `npx vercel dev`; place the token in an untracked `.env.local` file. The API caches data for 15 minutes. See the deployment instructions in the repository's `README-github-stats.md` for details.

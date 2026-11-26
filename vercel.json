@@ -1,0 +1,4 @@
+{
+  "functions": { "api/github-stats.js": { "maxDuration": 30 } },
+  "headers": [{ "source": "/api/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, s-maxage=900, stale-while-revalidate=3600" }] }]
+}

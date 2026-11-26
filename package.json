@@ -1,0 +1,8 @@
+{
+  "name": "raiyan-portfolio-github-stats",
+  "version": "1.0.0",
+  "private": true,
+  "engines": { "node": ">=18" },
+  "scripts": { "dev": "vercel dev" },
+  "devDependencies": { "vercel": "^39.2.0" }
+}
