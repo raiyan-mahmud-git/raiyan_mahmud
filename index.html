@@ -180,6 +180,9 @@ p{text-wrap:pretty}
 .gh-stat{padding:1rem;border:1px solid var(--glass-line);border-radius:var(--radius);background:var(--paper-2)}
 .gh-stat dt{font-size:.83rem;color:var(--ink-soft)}.gh-stat dd{font:600 clamp(1.25rem,3vw,1.8rem)/1.2 var(--display);font-variant-numeric:tabular-nums}
 .gh-calendar{overflow-x:auto;padding:.5rem 0 1rem}
+.gh-grid .gh-cell{appearance:none;padding:0;cursor:pointer}
+.gh-grid .gh-cell:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.gh-day-tip{display:inline-block;margin:.2rem 0 .4rem;padding:.35rem .65rem;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper-2);color:var(--ink);font-size:.88rem}
 .gh-scroll-hint{display:none;color:var(--ink-soft);font-size:.82rem;margin:.35rem 0 .2rem}
 .gh-profile-link .btn-link{font-size:.95rem}
 .gh-grid{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,12px);grid-auto-columns:12px;gap:4px;min-width:max-content}
@@ -588,6 +591,7 @@ footer{background:var(--paper)}
           <p class="gh-status" id="ghContributionSummary"></p>
           <p class="gh-scroll-hint">Swipe sideways to see the full calendar →</p>
           <div class="gh-calendar" tabindex="0" aria-label="Contribution calendar, scroll horizontally on small screens"><div class="gh-grid" id="ghGrid"></div></div>
+          <p class="gh-day-tip" id="ghDayTip" role="status" aria-live="polite" hidden></p>
           <div class="gh-legend" aria-hidden="true"><span>Less</span><i class="gh-cell"></i><i class="gh-cell" data-level="1"></i><i class="gh-cell" data-level="2"></i><i class="gh-cell" data-level="3"></i><i class="gh-cell" data-level="4"></i><span>More</span></div>
         </div>
         <div id="ghRepoSection" hidden><h3 style="margin-top:1.6rem">Recently updated repositories</h3><div class="gh-repos" id="ghRepos"></div></div>
@@ -865,7 +869,7 @@ function renderGitHub(data){
   var labels=[['Public repos',data.profile.publicRepos],['Stars',data.profile.totalStars],['Forks',data.profile.totalForks],['Followers',data.profile.followers],['Following',data.profile.following],['Contributions this year',data.contributions.year]];
   ghStats.innerHTML='';labels.forEach(function(item){var box=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');box.className='gh-stat';dt.textContent=item[0];dd.textContent=Number(item[1]).toLocaleString();box.append(dt,dd);ghStats.append(box)});ghStats.hidden=false;
   ghContributionSummary.textContent=Number(data.contributions.last12Months).toLocaleString()+' contributions in the last 12 months';
-  var grid=$('#ghGrid');grid.innerHTML='';data.contributions.days.forEach(function(day){var cell=document.createElement('span'),n=Number(day.contributionCount)||0;cell.className='gh-cell';cell.dataset.level=n===0?'0':n<3?'1':n<6?'2':n<10?'3':'4';cell.title=day.date+': '+n+' contribution'+(n===1?'':'s');cell.setAttribute('aria-label',cell.title);grid.append(cell)});ghActivity.hidden=false;
+  var grid=$('#ghGrid'),dayTip=$('#ghDayTip');grid.innerHTML='';dayTip.hidden=true;data.contributions.days.forEach(function(day){var cell=document.createElement('button'),n=Number(day.contributionCount)||0;cell.type='button';cell.className='gh-cell';cell.dataset.level=n===0?'0':n<3?'1':n<6?'2':n<10?'3':'4';cell.dataset.tip=day.date+': '+n+' contribution'+(n===1?'':'s');cell.title=cell.dataset.tip;cell.setAttribute('aria-label',cell.dataset.tip);cell.addEventListener('click',function(){dayTip.textContent=cell.dataset.tip;dayTip.hidden=false});grid.append(cell)});ghActivity.hidden=false;
   ghRepos.innerHTML='';data.repositories.forEach(function(repo){var a=document.createElement('a'),strong=document.createElement('strong'),desc=document.createElement('p'),meta=document.createElement('span');a.className='gh-repo';a.href=repo.url;a.target='_blank';a.rel='noopener noreferrer';strong.textContent=repo.name;desc.textContent=safeText(repo.description);meta.className='gh-meta';meta.textContent='★ '+Number(repo.stars).toLocaleString()+'  ·  Forks '+Number(repo.forks).toLocaleString()+'  ·  '+(repo.language||'Language not specified');a.append(strong,desc,meta);ghRepos.append(a)});ghRepoSection.hidden=false;ghStatus.textContent='Updated '+new Date(data.fetchedAt).toLocaleString();ghDash.setAttribute('aria-busy','false');
 }
 var ghCacheKey='portfolio-github-stats-v1',hasCached=false;
