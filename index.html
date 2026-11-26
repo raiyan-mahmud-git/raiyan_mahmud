@@ -180,6 +180,7 @@ p{text-wrap:pretty}
 .gh-stat{padding:1rem;border:1px solid var(--glass-line);border-radius:var(--radius);background:var(--paper-2)}
 .gh-stat dt{font-size:.83rem;color:var(--ink-soft)}.gh-stat dd{font:600 clamp(1.25rem,3vw,1.8rem)/1.2 var(--display);font-variant-numeric:tabular-nums}
 .gh-calendar{overflow-x:auto;padding:.5rem 0 1rem}
+.gh-scroll-hint{display:none;color:var(--ink-soft);font-size:.82rem;margin:.35rem 0 .2rem}
 .gh-grid{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,12px);grid-auto-columns:12px;gap:4px;min-width:max-content}
 .gh-cell{width:12px;height:12px;border-radius:3px;background:var(--paper-2);border:1px solid var(--glass-line)}
 .gh-cell[data-level="1"]{background:#9be9a8}.gh-cell[data-level="2"]{background:#40c463}.gh-cell[data-level="3"]{background:#30a14e}.gh-cell[data-level="4"]{background:#216e39}
@@ -189,7 +190,7 @@ p{text-wrap:pretty}
 .gh-repo:hover{transform:translateY(-2px);border-color:var(--green)}.gh-repo strong{color:var(--green);overflow-wrap:anywhere}.gh-repo p{margin:.5rem 0;color:var(--ink-soft);font-size:.9rem;flex:1}.gh-meta{font-size:.8rem;color:var(--ink-soft)}
 .gh-status{color:var(--ink-soft);font-size:.92rem}.gh-error{padding:1rem;border-left:3px solid var(--disc);color:var(--ink-soft)}
 @media(max-width:58rem){.gh-stats{grid-template-columns:repeat(3,minmax(0,1fr))}.gh-repos{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:34rem){.github-top{display:block}.gh-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.gh-repos{grid-template-columns:1fr}.gh-grid{grid-template-rows:repeat(7,10px);grid-auto-columns:10px;gap:3px}.gh-cell{width:10px;height:10px}}
+@media(max-width:34rem){.github-top{display:block}.gh-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.gh-repos{grid-template-columns:1fr}.gh-grid{grid-template-rows:repeat(7,10px);grid-auto-columns:10px;gap:3px}.gh-cell{width:10px;height:10px}.gh-scroll-hint{display:block}}
 @media(prefers-reduced-motion:reduce){.gh-repo{transition:none}.gh-repo:hover{transform:none}}
 
 /* pipeline diagram */
@@ -578,11 +579,13 @@ footer{background:var(--paper)}
         <p>Live public profile statistics, contribution activity and recently updated repositories.</p>
       </div>
       <div class="github-dash" id="githubDash" aria-live="polite" aria-busy="true">
+        <p class="gh-profile-link"><a class="btn-link" href="https://github.com/raiyan-mahmud-git" target="_blank" rel="noopener noreferrer">View my GitHub profile<span class="sr"> (opens in a new tab)</span> ↗</a></p>
         <p class="gh-status" id="ghStatus">Loading public GitHub data…</p>
         <dl class="gh-stats" id="ghStats" hidden></dl>
         <div id="ghActivity" hidden>
           <h3>Contributions</h3>
           <p class="gh-status" id="ghContributionSummary"></p>
+          <p class="gh-scroll-hint">Swipe sideways to see the full calendar →</p>
           <div class="gh-calendar" tabindex="0" aria-label="Contribution calendar, scroll horizontally on small screens"><div class="gh-grid" id="ghGrid"></div></div>
           <div class="gh-legend" aria-hidden="true"><span>Less</span><i class="gh-cell"></i><i class="gh-cell" data-level="1"></i><i class="gh-cell" data-level="2"></i><i class="gh-cell" data-level="3"></i><i class="gh-cell" data-level="4"></i><span>More</span></div>
         </div>
