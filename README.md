@@ -2,7 +2,7 @@
 
 Personal portfolio featuring machine-learning, NLP, data and web projects built in Python and JavaScript. The site is a static page with no build step or framework.
 
-**Live site:** https://raiyan-mahmud-git.github.io/raiyan_mahmud/
+**Live site:** https://raiyanmahmud.vercel.app/
 
 ## What is on the page
 
