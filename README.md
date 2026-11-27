@@ -11,16 +11,18 @@ Personal portfolio featuring machine-learning, NLP, data and web projects built 
 - **About, skills and languages.**
 - **Education and courses.**
 - **Certifications.** Each certificate can open in an accessible dialog and includes a verification link.
+- **GitHub activity dashboard.** Shows public repository totals, stars, forks, followers, following, contributions and recently updated repositories. The contribution heatmap shows date/count tooltips on desktop and reveals the selected day on tap or keyboard activation.
 - **Contact form.** Messages are delivered to my email through [FormSubmit](https://formsubmit.co/).
 
 Cats & Dogs extends a freeCodeCamp challenge. TinyDL was inspired by Andrej Karpathy's micrograd.
 
 ## Design and engineering notes
 
-- **One page.** `index.html` holds the markup, styles and script. There is nothing to install or build. The `images/` folder contains project screenshots and optional portrait and certificate images.
-- **Works without JavaScript.** Page navigation and the contact form still use regular links and form submission. JavaScript adds the mobile menu, theme toggle, image-preview dialogs, and enhanced contact-form feedback.
+- **Mostly static.** `index.html` holds the page markup, styles and script, with no frontend framework or build step. `api/github-stats.js` is a Vercel serverless function for live GitHub data. The `images/` folder contains project screenshots and optional portrait and certificate images.
+- **Progressive enhancement.** Core content and navigation remain available without JavaScript. The GitHub dashboard, mobile menu, theme toggle, image-preview dialogs, and enhanced contact-form feedback require JavaScript.
 - **Light and dark themes.** The page follows the system setting. The toggle stores a choice only when it differs from the system preference.
 - **Accessibility.** Semantic HTML, a skip link, visible keyboard focus, keyboard-operable image previews, a native `<dialog>` that returns focus to its opener, and `aria-current` on the section in view. Motion respects `prefers-reduced-motion`.
+- **GitHub dashboard performance.** The backend batches profile, repository and contribution data into a GraphQL request, edge-caches responses, and the browser immediately displays the last successfully fetched public snapshot while refreshing. The heatmap scrolls horizontally on narrow screens.
 - **Fonts.** Hanken Grotesk from Google Fonts, with system fonts as a fallback.
 
 ## Images
