@@ -42,6 +42,7 @@ Place these files in an `images/` folder next to `index.html`. Missing optional 
 | `cert-ml-freecodecamp.jpg` | Machine Learning with Python certificate (optional) |
 | `cert-data-freecodecamp.jpg` | Data Analysis with Python certificate (optional) |
 | `cert-ai-ibm.jpg` | IBM AI Fundamentals certificate (optional) |
+| `google-cloud-data-analytics-certificate.png` | Google Cloud Data Analytics Certificate (optional) |
 | `cert-mcp-anthropic.jpg` | Anthropic Introduction to Model Context Protocol certificate (optional) |
 | `cert-sql-sololearn.jpg` | SoloLearn SQL Intermediate certificate (optional) |
 
