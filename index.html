@@ -483,20 +483,19 @@ footer{background:var(--paper)}
         </figure>
       </article>
 
-      <article class="feature" aria-labelledby="flo-t">
+      <article class="feature" aria-labelledby="air-t">
         <div>
-          <h3 id="flo-t">Flo, a personal finance tracker</h3>
-          <p class="stack">Vanilla JavaScript, HTML5, CSS3, PWA</p>
-          <p>A modular finance tracker with no backend, accounts or tracking. You track transactions, manage budgets and savings goals, visualize your spending, and keep working offline thanks to PWA support.</p>
-          <p class="note-priv"><b>Privacy note.</b> Data stays in your browser's localStorage on your own device. It is not encrypted and is lost if you clear site data, so this is a learning project, not a place for sensitive financial details.</p>
-          <p class="takeaway"><b>Takeaway.</b> Managing app state and persistence entirely in the browser with the LocalStorage API, with no backend.</p>
+          <h3 id="air-t">Dhaka air-quality outlook</h3>
+          <p class="stack">Python, pandas, LightGBM, Streamlit, GitHub Actions</p>
+          <p>A daily PM2.5 outlook for Dhaka, built from 12 years of Department of Environment station data. I found and fixed date-parsing and sensor problems in the raw files, evaluated models on time-ordered splits with purge gaps, and trained LightGBM on weather and calendar features, with conformal ranges to show uncertainty. It runs as a live Streamlit app.</p>
+          <p class="note-priv"><b>Evaluation note.</b> On the 2024 hold-out year, the 24h daily outlook had about 3 µg/m³ lower error than a seasonal-average baseline; the 48h outlook showed no demonstrated improvement, and the app says so. Inputs are modeled weather, not live pollution readings, because the US Embassy data feed ended in March 2025. Evidence is one hindcast year plus an early check on 2026 low-cost monitors, so treat it as a worked example of honest evaluation, not an operational forecast.</p>
           <div class="links">
-            <a class="btn btn-solid" href="https://raiyan-mahmud-git.github.io/finance-tracker/" target="_blank" rel="noopener">Open the live app<span class="sr"> Flo (opens in a new tab)</span></a>
-            <a class="btn-link" href="https://github.com/raiyan-mahmud-git/finance-tracker" target="_blank" rel="noopener">Source code<span class="sr"> for Flo (opens in a new tab)</span></a>
+            <a class="btn btn-solid" href="https://dhaka-air-forecast.streamlit.app" target="_blank" rel="noopener">Open the live app<span class="sr">: Dhaka air-quality outlook (opens in a new tab)</span></a>
+            <a class="btn-link" href="https://github.com/raiyan-mahmud-git/dhaka-pm25-forecaster" target="_blank" rel="noopener">Source code<span class="sr"> for Dhaka air-quality outlook (opens in a new tab)</span></a>
           </div>
         </div>
         <figure class="feature-fig">
-          <img src="images/flo-screenshot.png" alt="Flo finance tracker dashboard showing balances, monthly income and expense charts" width="1397" height="973" loading="lazy">
+          <img src="images/dhaka-air.png" alt="Dhaka Air outlook app showing the 24-hour PM2.5 outlook, uncertainty range and seasonal-average comparison" width="1897" height="913" loading="lazy">
         </figure>
       </article>
 
@@ -536,12 +535,14 @@ footer{background:var(--paper)}
           <div class="links"><a class="btn-link" href="https://cats-and-dogs-image-classifier.streamlit.app/" target="_blank" rel="noopener">Live app<span class="sr">: Cats and Dogs Image Classifier (opens in a new tab)</span></a><a class="btn-link" href="https://github.com/raiyan-mahmud-git/Cats-and-dogs-image-classifier" target="_blank" rel="noopener">Source code<span class="sr"> for Cats and Dogs Image Classifier (opens in a new tab)</span></a></div>
         </article>
 
-        <article class="more-item" aria-labelledby="rps-t">
-          <h3 id="rps-t">RPS Arena, adaptive rock-paper-scissors AI</h3>
-          <img class="more-shot" src="images/rps-arena.png" alt="RPS Arena game showing its Markov AI mode, player move, scoreboard and tracked play habits" width="1291" height="973" loading="lazy">
-          <p class="stack">Python, machine learning, JavaScript</p>
-          <p>A rock-paper-scissors game where the AI tracks your move patterns and adapts its next move. Choose Classic or Lizard-Spock mode and test the AI at different difficulty levels.</p>
-          <div class="links"><a class="btn-link" href="https://rock-paper-scissors-ten-gilt.vercel.app/" target="_blank" rel="noopener">Play it live<span class="sr">: RPS Arena (opens in a new tab)</span></a><a class="btn-link" href="https://github.com/raiyan-mahmud-git/rock-paper-scissors_ml_project" target="_blank" rel="noopener">Source code<span class="sr"> for RPS Arena (opens in a new tab)</span></a></div>
+        <article class="more-item" aria-labelledby="flo-t">
+          <h3 id="flo-t">Flo, a personal finance tracker</h3>
+          <img class="more-shot" src="images/flo-screenshot.png" alt="Flo finance tracker dashboard showing balances, monthly income and expense charts" width="1397" height="973" loading="lazy">
+          <p class="stack">Vanilla JavaScript, HTML5, CSS3, PWA</p>
+          <p>A modular finance tracker with no backend, accounts or tracking. You track transactions, manage budgets and savings goals, visualize your spending, and keep working offline thanks to PWA support.</p>
+          <p class="note-priv"><b>Privacy note.</b> Data stays in your browser's localStorage on your own device. It is not encrypted and is lost if you clear site data, so this is a learning project, not a place for sensitive financial details.</p>
+          <p class="takeaway"><b>Takeaway.</b> Managing app state and persistence entirely in the browser with the LocalStorage API, with no backend.</p>
+          <div class="links"><a class="btn-link" href="https://raiyan-mahmud-git.github.io/finance-tracker/" target="_blank" rel="noopener">Live app<span class="sr">: Flo (opens in a new tab)</span></a><a class="btn-link" href="https://github.com/raiyan-mahmud-git/finance-tracker" target="_blank" rel="noopener">Source code<span class="sr"> for Flo (opens in a new tab)</span></a></div>
         </article>
       </div>
 
@@ -589,8 +590,8 @@ footer{background:var(--paper)}
           <dl class="toolkit">
             <div><dt>Programming</dt><dd><ul><li>Python</li><li>C</li><li>JavaScript</li></ul></dd></div>
             <div><dt>Web and databases</dt><dd><ul><li>HTML</li><li>CSS</li><li>SQL</li></ul></dd></div>
-            <div><dt>Tools and libraries</dt><dd><ul><li>Git</li><li>VS Code</li><li>TensorFlow</li><li>Pandas</li><li>BeautifulSoup</li></ul></dd></div>
-            <div><dt>Core areas</dt><dd><ul><li>Data structures and algorithms</li><li>Machine learning</li><li>NLP</li><li>Deep learning</li><li>Regression</li></ul></dd></div>
+            <div><dt>Tools and libraries</dt><dd><ul><li>Git</li><li>VS Code</li><li>TensorFlow</li><li>Pandas</li><li>BeautifulSoup</li><li>LightGBM</li><li>scikit-learn</li><li>Streamlit</li></ul></dd></div>
+            <div><dt>Core areas</dt><dd><ul><li>Data structures and algorithms</li><li>Machine learning</li><li>NLP</li><li>Deep learning</li><li>Regression</li><li>Time-series forecasting</li></ul></dd></div>
           </dl>
         </div>
 
