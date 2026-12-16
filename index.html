@@ -224,7 +224,7 @@ p{text-wrap:pretty}
   }
 }
 .portrait{position:relative;width:min(11.5rem,46vw);aspect-ratio:1;margin-top:1.5rem;border-radius:50%;background:var(--disc);color:#fff;display:grid;place-items:center;font:500 2.6rem/1 var(--display);letter-spacing:-.03em;overflow:hidden;border:3px solid var(--paper);box-shadow:0 0 0 2px var(--disc)}
-.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;cursor:zoom-in}
 .toolkit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem 2.5rem}
 .toolkit dt{font:600 1.2rem/1.2 var(--display);margin-bottom:.35rem}
 .toolkit li{display:inline}
@@ -897,7 +897,7 @@ $$('.thumb').forEach(function(btn){
     showImage(img,'Certificate: '+li.dataset.title+', '+li.dataset.by,li.dataset.verify);
   });
 });
-$$('.feature-fig img,.chess-shot,.more-shot').forEach(function(img){
+$$('.feature-fig img,.chess-shot,.more-shot,.portrait img').forEach(function(img){
   img.tabIndex=0;img.setAttribute('role','button');img.setAttribute('aria-haspopup','dialog');img.setAttribute('aria-label','Expand image: '+img.alt);
   function open(){showImage(img,img.alt||'Project screenshot',null)}
   img.addEventListener('click',open);img.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
