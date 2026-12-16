@@ -273,6 +273,8 @@ p{text-wrap:pretty}
 .dlg-image-tools .btn{min-width:2.75rem;padding:.45rem .8rem;border:0}
 .dlg-zoom-level{min-width:3.5rem;text-align:center;font-variant-numeric:tabular-nums}
 .dlg-image-viewport{width:100%;min-width:0;max-height:68dvh;overflow:auto;overscroll-behavior:contain;background:var(--paper-2);border:1px solid var(--line);border-radius:3px;touch-action:pan-x pan-y}
+.dlg-image-viewport[data-zoomed="true"]{cursor:grab}
+.dlg-image-viewport[data-dragging="true"]{cursor:grabbing;user-select:none}
 .dlg-image-viewport img{display:block;width:auto;height:auto;max-width:100%;max-height:68dvh;margin:0 auto;object-fit:contain;background:#fff;transform:none}
 .dlg-image-viewport[data-zoomed="true"] img{max-width:none;max-height:none}
 @media (prefers-reduced-motion:no-preference){
@@ -853,6 +855,26 @@ function showImage(img,title,verify){
 dZoomIn.addEventListener('click',function(){stepImageZoom(1)});
 dZoomOut.addEventListener('click',function(){stepImageZoom(-1)});
 dZoomFit.addEventListener('click',function(){setImageZoom(1)});
+var imageDrag=null;
+dImg.draggable=false;
+dImg.addEventListener('dragstart',function(e){e.preventDefault()});
+dViewport.addEventListener('pointerdown',function(e){
+  if(e.pointerType!=='mouse'||e.button!==0||imageZoom<=1)return;
+  imageDrag={id:e.pointerId,x:e.clientX,y:e.clientY,left:dViewport.scrollLeft,top:dViewport.scrollTop};
+  dViewport.dataset.dragging='true';dViewport.setPointerCapture(e.pointerId);e.preventDefault();
+});
+dViewport.addEventListener('pointermove',function(e){
+  if(!imageDrag||imageDrag.id!==e.pointerId)return;
+  e.preventDefault();dViewport.scrollLeft=imageDrag.left-(e.clientX-imageDrag.x);dViewport.scrollTop=imageDrag.top-(e.clientY-imageDrag.y);
+});
+function stopImageDrag(e){
+  if(!imageDrag||imageDrag.id!==e.pointerId)return;
+  imageDrag=null;delete dViewport.dataset.dragging;
+  if(dViewport.hasPointerCapture(e.pointerId))dViewport.releasePointerCapture(e.pointerId);
+}
+dViewport.addEventListener('pointerup',stopImageDrag);
+dViewport.addEventListener('pointercancel',stopImageDrag);
+dViewport.addEventListener('lostpointercapture',stopImageDrag);
 dViewport.addEventListener('wheel',function(e){
   if(e.ctrlKey||e.metaKey){e.preventDefault();var r=dViewport.getBoundingClientRect();stepImageZoom(e.deltaY<0?1:-1,e.clientX-r.left,e.clientY-r.top)}
 },{passive:false});
