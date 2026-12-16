@@ -6,7 +6,7 @@ Personal portfolio featuring machine-learning, NLP, data and web projects built 
 
 ## What is on the page
 
-- **Seven projects:** Chess Lab, DocuMind, Flo, TinyDL, Book Price Scraper, Cats & Dogs Image Classifier, and RPS Arena. Each project links to its live demo or showcase and source code.
+- **Seven projects:** Chess engine, DocuMind, Dhaka air-quality outlook, TinyDL, Book Price Scraper, Cats & Dogs Image Classifier, and Flo. Each project links to its live demo or showcase and source code.
 - **Project screenshots** show the apps in use and open in an accessible image-preview dialog. The dialog closes with its Close button, by clicking outside, or with Escape.
 - **About, skills and languages.**
 - **Education and courses.**
@@ -33,15 +33,16 @@ Place these files in an `images/` folder next to `index.html`. Missing optional 
 | --- | --- |
 | `chess-lab.png` | Chess Lab project screenshot |
 | `documind-preview.png` | DocuMind showcase screenshot |
+| `dhaka-air.png` | Dhaka air-quality outlook screenshot |
 | `flo-screenshot.png` | Flo dashboard screenshot |
 | `tinydl-preview.png` | TinyDL digit-demo screenshot |
 | `book-tracker.png` | Book Price Scraper screenshot |
 | `cats-dogs.png` | Cats & Dogs classifier screenshot |
-| `rps-arena.png` | RPS Arena screenshot |
 | `profile.jpg` | Portrait in the About section (optional) |
 | `cert-ml-freecodecamp.jpg` | Machine Learning with Python certificate (optional) |
 | `cert-data-freecodecamp.jpg` | Data Analysis with Python certificate (optional) |
 | `cert-ai-ibm.jpg` | IBM AI Fundamentals certificate (optional) |
+| `cert-ethical-hacker.png` | Cisco Networking Academy Ethical Hacker course completion certificate (optional) |
 | `google-cloud-data-analytics-certificate.png` | Google Cloud Data Analytics Certificate (optional) |
 | `cert-mcp-anthropic.jpg` | Anthropic Introduction to Model Context Protocol certificate (optional) |
 | `cert-sql-sololearn.jpg` | SoloLearn SQL Intermediate certificate (optional) |
