@@ -269,7 +269,12 @@ p{text-wrap:pretty}
 .dlg-panel{display:grid;gap:.9rem;padding:1rem 1rem 1.1rem;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);max-height:94dvh;overflow:auto}
 .dlg-bar{display:flex;align-items:start;justify-content:space-between;gap:1rem}
 .dlg-title{font:500 1.35rem/1.25 var(--display)}
-.dlg img{display:block;max-width:100%;max-height:68dvh;margin-inline:auto;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:3px}
+.dlg-image-tools{display:flex;align-items:center;justify-content:center;gap:.6rem}
+.dlg-image-tools .btn{min-width:2.75rem;padding:.45rem .8rem}
+.dlg-zoom-level{min-width:3.5rem;text-align:center;font-variant-numeric:tabular-nums}
+.dlg-image-viewport{width:100%;min-width:0;max-height:68dvh;overflow:auto;overscroll-behavior:contain;background:var(--paper-2);border:1px solid var(--line);border-radius:3px;touch-action:pan-x pan-y}
+.dlg-image-viewport img{display:block;width:auto;height:auto;max-width:100%;max-height:68dvh;margin:0 auto;object-fit:contain;background:#fff;transform:none}
+.dlg-image-viewport[data-zoomed="true"] img{max-width:none;max-height:none}
 @media (prefers-reduced-motion:no-preference){
   .dlg{opacity:0;transform:scale(.97);transition:opacity .2s,transform .2s,overlay .2s allow-discrete,display .2s allow-discrete}
   .dlg[open]{opacity:1;transform:none}
@@ -749,7 +754,15 @@ footer{background:var(--paper)}
       <h2 class="dlg-title" id="dlgTitle"></h2>
       <button class="btn" type="button" id="dlgClose" autofocus>Close</button>
     </div>
-    <img id="dlgImg" alt="">
+    <div class="dlg-image-tools" aria-label="Image zoom controls">
+      <button class="btn" type="button" id="dlgZoomOut" aria-label="Zoom out">−</button>
+      <output class="dlg-zoom-level" id="dlgZoomLevel" aria-live="polite">100%</output>
+      <button class="btn" type="button" id="dlgZoomIn" aria-label="Zoom in">+</button>
+      <button class="btn" type="button" id="dlgZoomFit">Fit image</button>
+    </div>
+    <div class="dlg-image-viewport" id="dlgImageViewport" tabindex="0" role="region" aria-label="Image viewer. Scroll to pan when zoomed.">
+      <img id="dlgImg" alt="">
+    </div>
     <p><a class="btn-link" id="dlgVerify" href="#" target="_blank" rel="noopener">Verify this credential<span class="sr"> (opens in a new tab)</span></a></p>
   </div>
 </dialog>
@@ -811,12 +824,51 @@ if('IntersectionObserver' in window){
   var heroObs=new IntersectionObserver(function(es){if(es[0].isIntersecting)navA.forEach(function(a){a.removeAttribute('aria-current')})},{rootMargin:'-40% 0px -55% 0px'});
   heroObs.observe($('#top'));
 }
-var dlg=$('#certDialog'),dImg=$('#dlgImg'),dTitle=$('#dlgTitle'),dVerify=$('#dlgVerify'),opener=null;
+var dlg=$('#certDialog'),dImg=$('#dlgImg'),dTitle=$('#dlgTitle'),dVerify=$('#dlgVerify'),dViewport=$('#dlgImageViewport'),dZoomIn=$('#dlgZoomIn'),dZoomOut=$('#dlgZoomOut'),dZoomFit=$('#dlgZoomFit'),dZoomLevel=$('#dlgZoomLevel'),opener=null,imageBaseWidth=0,imageZoom=1;
+function updateImageZoom(before,focusX,focusY){
+  imageZoom=Math.max(.5,Math.min(4,imageZoom));
+  if(imageBaseWidth){
+    dImg.style.width=(imageBaseWidth*imageZoom)+'px';
+    dViewport.dataset.zoomed=String(imageZoom>1);var ratio=imageZoom/before,x=typeof focusX==='number'?focusX:dViewport.clientWidth/2,y=typeof focusY==='number'?focusY:dViewport.clientHeight/2;
+    dViewport.scrollLeft=(dViewport.scrollLeft+x)*ratio-x;dViewport.scrollTop=(dViewport.scrollTop+y)*ratio-y;
+  }
+  dZoomLevel.value=Math.round(imageZoom*100)+'%';dZoomLevel.textContent=dZoomLevel.value;
+  dZoomIn.disabled=imageZoom>=4;dZoomOut.disabled=imageZoom<=.5;dZoomFit.disabled=imageZoom===1;
+}
+function fitImage(){
+  if(!dImg.naturalWidth)return;
+  var fit=Math.min(dViewport.clientWidth/dImg.naturalWidth,(window.innerHeight*.68)/dImg.naturalHeight,1);
+  imageBaseWidth=dImg.naturalWidth*fit;dViewport.dataset.zoomed='false';dImg.style.width=imageBaseWidth+'px';setImageZoom(1);
+}
+function setImageZoom(value,x,y){var before=imageZoom;imageZoom=value;updateImageZoom(before,x,y)}
+function stepImageZoom(direction,x,y){setImageZoom(imageZoom*(direction>0?1.25:.8),x,y)}
+dImg.addEventListener('load',fitImage);
 function showImage(img,title,verify){
   if(typeof dlg.showModal!=='function'){window.open(img.currentSrc||img.src,'_blank','noopener');return}
-  opener=img;dImg.src=img.currentSrc||img.src;dImg.alt=img.alt||title;dTitle.textContent=title;
+  opener=img;imageBaseWidth=0;imageZoom=1;dImg.style.width='';dImg.src=img.currentSrc||img.src;dImg.alt=img.alt||title;dTitle.textContent=title;
+  dViewport.dataset.zoomed='false';dZoomLevel.value='100%';dZoomLevel.textContent='100%';
   dVerify.parentElement.hidden=!verify;if(verify)dVerify.href=verify;dlg.showModal();
+  if(dImg.complete)requestAnimationFrame(fitImage);
 }
+dZoomIn.addEventListener('click',function(){stepImageZoom(1)});
+dZoomOut.addEventListener('click',function(){stepImageZoom(-1)});
+dZoomFit.addEventListener('click',function(){setImageZoom(1)});
+dViewport.addEventListener('wheel',function(e){
+  if(e.ctrlKey||e.metaKey){e.preventDefault();var r=dViewport.getBoundingClientRect();stepImageZoom(e.deltaY<0?1:-1,e.clientX-r.left,e.clientY-r.top)}
+},{passive:false});
+dViewport.addEventListener('touchstart',function(e){
+  if(e.touches.length===2){var dx=e.touches[0].clientX-e.touches[1].clientX,dy=e.touches[0].clientY-e.touches[1].clientY;dViewport.dataset.pinchDistance=Math.hypot(dx,dy);dViewport.dataset.pinchZoom=imageZoom}
+},{passive:true});
+dViewport.addEventListener('touchmove',function(e){
+  if(e.touches.length===2&&dViewport.dataset.pinchDistance){e.preventDefault();var dx=e.touches[0].clientX-e.touches[1].clientX,dy=e.touches[0].clientY-e.touches[1].clientY,r=dViewport.getBoundingClientRect();setImageZoom(Number(dViewport.dataset.pinchZoom)*Math.hypot(dx,dy)/Number(dViewport.dataset.pinchDistance),(e.touches[0].clientX+e.touches[1].clientX)/2-r.left,(e.touches[0].clientY+e.touches[1].clientY)/2-r.top)}
+},{passive:false});
+dViewport.addEventListener('touchend',function(e){if(e.touches.length<2){delete dViewport.dataset.pinchDistance;delete dViewport.dataset.pinchZoom}});
+document.addEventListener('keydown',function(e){
+  if(!dlg.open||!(e.ctrlKey||e.metaKey)||e.altKey)return;
+  if(e.key==='+'||e.key==='='||e.key==='Add'){e.preventDefault();stepImageZoom(1)}
+  else if(e.key==='-'||e.key==='_'){e.preventDefault();stepImageZoom(-1)}
+  else if(e.key==='0'){e.preventDefault();setImageZoom(1)}
+});
 $$('.thumb').forEach(function(btn){
   btn.addEventListener('click',function(){
     var li=btn.closest('.cert'),img=$('img',btn);
